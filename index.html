@@ -1,13 +1,328 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/css/output.css" />
     <title>Document</title>
-</head>
-<body>
-  <header>
+  </head>
+  <body>
+    <header
+      class="bg-background flex justify-between items-center px-4 py-3 md:px-8 md:py-4 lg:px-20 lg:py-5 border-b border-borderCoulor"
+    >
+      <div>
+        <p class="font-titleFont text-PrincipalCoulor text-xl md:text-2xl">
+          FloraDesk
+        </p>
+      </div>
+      <div
+        class="hidden md:flex items-center justify-between gap-3 md:gap-4 lg:gap-5 text-PrincipalCoulor font-bodyFont text-sm md:text-base"
+      >
+        <a href="#">Tableau de bord</a>
+        <a href="#">Météo</a>
+        <a href="#">Inventaire</a>
+      </div>
+      <div>
+        <button
+          id="openForm"
+          type="button"
+          class="bg-pink rounded-full px-6 py-3 md:px-4 md:py-2.5 lg:px-6 lg:py-3 text-sm md:text-base text-PrincipalCoulor font-bodyFont"
+        >
+          + Ajouter une plante
+        </button>
+      </div>
+    </header>
+    <main class="bg-background">
+      <section
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 md:gap-20 pt-5 md:flex md:justify-between md:mr-20"
+      >
+        <section class="md:flex-col md:items-center md:p-10 max-w-xl md:m-11">
+          <p
+            class="hidden md:block md:ml-7 text-secondCoulor font-bodyFont font-thin text-base"
+          >
+            PÉPINIÈRE · INVENTAIRE DU JOUR
+          </p>
+          <p
+            class="mt-5 ml-4 md:ml-7 font-titleFont text-4xl md:text-5xl text-PrincipalCoulor"
+          >
+            Chaque plante,
+          </p>
+          <p
+            class="ml-3 md:ml-6 font-titleFont italic text-4xl md:text-5xl text-secondCoulor md:pb-5"
+          >
+            bien comptée.
+          </p>
+          <p
+            class="hidden md:block md:ml-7 text-secondCoulor font-thin font-bodyFont text-base"
+          >
+            Suivez vos stocks, repérez les ruptures et adaptez l'arrosage à la
+            météo de la ville.
+          </p>
+        </section>
 
-</header>  
-</body>
+        <section class="flex flex-col items-center md:p-10 max-w-xl pt-5 mt-5">
+          <div
+            class="bg-surfaceCoulor rounded-t-[180px] h-[200px] min-w-[300px] md:h-[300px] w-2/3 md:w-[400px] border border-borderCoulor"
+          ></div>
+        </section>
+      </section>
+
+      <section
+        class="grid grid-cols-2 md:grid-cols-3 gap-3 px-13 py-6 mt-5 md:mx-13"
+      >
+        <div
+          class="col-span-1 bg-surfaceCoulor h-25 rounded-tl-[20px] md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+        >
+          <p
+            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
+          >
+            Références
+          </p>
+        </div>
+        <div
+          class="col-span-1 bg-surfaceCoulor rounded-tr-[20px] h-25 md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+        >
+          <p
+            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
+          >
+            Unités
+          </p>
+        </div>
+        <div
+          class="col-span-2 md:col-span-1 bg-surfaceCoulor rounded-b-[20px] h-25 md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+        >
+          <p
+            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
+          >
+            Valeur de l'inventaire
+          </p>
+        </div>
+      </section>
+
+      <section class="px-4 md:px-8 py-8 md:mx-17">
+        <p class="font-titleFont text-3xl text-PrincipalCoulor mb-5">
+          Notre inventaire
+        </p>
+
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 gap-3 font-bodyFont text-xs font-thin text-PrincipalCoulor"
+        >
+          <div class="col-span-2 md:col-span-1">
+            <label for="search" class="block mb-2 md:text-sm">
+              Rechercher
+            </label>
+            <input
+              type="text"
+              id="search"
+              placeholder="Nom commun ou scientifique"
+              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+            />
+          </div>
+
+          <div class="col-span-1">
+            <label for="categorieFilter" class="block mb-2 md:text-sm">
+              Catégorie
+            </label>
+            <select
+              id="categorieFilter"
+              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+            >
+              <option value="all">Toutes</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="planteInterieur">Plante d'intérieur</option>
+              <option value="arbreFruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+            </select>
+          </div>
+
+          <div class="col-span-1">
+            <label for="sort" class="block mb-2 md:text-sm"> Trier par </label>
+            <select
+              id="sort"
+              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+            >
+              <option value="name-asc">Nom (A-Z)</option>
+              <option value="name-desc">Nom (Z-A)</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+              <option value="qty-asc">Quantité croissante</option>
+              <option value="qty-desc">Quantité décroissante</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 md:px-20 pb-10"
+      >
+        <article
+          class="flex flex-col gap-1.5 rounded-t-[100px] md:rounded-t-[140px] rounded-b-[20px] border border-borderCoulor bg-surfaceCoulor p-3 md:p-4"
+        >
+          <div
+            class=" h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
+          >
+            <img
+              src="#"
+              alt="Monstera deliciosa"
+              class="h-full w-full object-cover"
+            />
+
+          </div>
+
+          <h3
+            class="mt-2 text-center font-titleFont text-xl md:text-2xl text-PrincipalCoulor"
+          >
+            Monstera
+          </h3>
+
+          <p
+            class="text-center font-titleFont italic text-sm md:text-base text-secondCoulor"
+          >
+            Monstera deliciosa
+          </p>
+
+          <p
+            class="mt-1 text-center font-bodyFont text-[10px] md:text-sm font-thin text-secondCoulor"
+          >
+            Plante d'intérieur · 12 en stock · 120 DH
+          </p>
+
+          <div class="mt-2 flex flex-col md:flex-row justify-center gap-2">
+            <button
+              type="button"
+              class="rounded-full border border-borderCoulor px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
+            >
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              class="rounded-full bg-pink px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
+            >
+              Supprimer
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section
+        id="plantForm"
+        class="hidden fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-5"
+      >
+        <div
+          class="bg-surfaceCoulor rounded-[35px] rounded-t-[140px] md:rounded-t-[180px] w-full max-w-md p-7 md:p-8 pt-18 md:pt-18"
+        >
+          <p
+            class="font-titleFont text-2xl md:text-3xl text-PrincipalCoulor text-center mb-5 italic"
+          >
+            Ajouter une plante
+          </p>
+
+          <form class="font-bodyFont text-xs font-thin text-PrincipalCoulor">
+            <div class="mb-4">
+              <label for="nom" class="block mb-2">Nom *</label>
+              <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Nom de la plante"
+                minlength="2"
+                required
+                class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="categorie" class="block mb-2">Catégorie *</label>
+                <select
+                  id="categorie"
+                  name="categorie"
+                  required
+                  class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+                >
+                  <option value="Aromatique">Aromatique</option>
+                  <option value="planteInterieur">Plante d'intérieur</option>
+                  <option value="arbreFruitier">Arbre fruitier</option>
+                  <option value="Succulente">Succulente</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="exposition" class="block mb-2">Exposition *</label>
+                <select
+                  id="exposition"
+                  name="exposition"
+                  required
+                  class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+                >
+                  <option value="soleil">Plein soleil</option>
+                  <option value="miOmbre">Mi-ombre</option>
+                  <option value="ombre">Ombre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="quantite" class="block mb-2">Quantité *</label>
+                <input
+                  type="number"
+                  id="quantite"
+                  name="quantite"
+                  min="1"
+                  required
+                  class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="prixUnitaire" class="block mb-2">
+                  Prix unitaire (DH) *
+                </label>
+                <input
+                  type="number"
+                  id="prixUnitaire"
+                  name="prixUnitaire"
+                  min="0"
+                  required
+                  class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+                />
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <label for="image" class="block mb-2">
+                URL de l'image (optionnel)
+              </label>
+              <input
+                type="url"
+                id="image"
+                name="image"
+                placeholder="https://...."
+                class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+              />
+            </div>
+            <div class="flex justify-center">
+              <button
+                type="submit"
+                class="bg-pink rounded-full px-7 py-3 text-base text-PrincipalCoulor italic"
+              >
+                Enregistrer
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+    <script>
+      const openForm = document.getElementById("openForm");
+      const plantForm = document.getElementById("plantForm");
+
+      openForm.addEventListener("click", function () {
+        plantForm.classList.remove("hidden");
+      });
+    </script>
+  </body>
 </html>

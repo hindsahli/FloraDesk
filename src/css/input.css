@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap");
+
+@theme {
+  /* Fonds */
+  --color-background: #e6e6fa; /* fond de la page (purple) */
+  --color-surfaceCoulor: #F8F3FA; /* cartes, widget météo, KPIs */
+  --color-white: #ffffff; /* champs de formulaire */
+  --color-overlay: #cfc3af; /* fond derrière la modale du formulaire */
+
+  /* Textes */
+  --color-PrincipalCoulor: #3b3228; /* texte principal (brun foncé) */
+  --color-secondCoulor: #6b5e50; /* texte secondaire, labels */
+
+  /* Bordures */
+  --color-borderCoulor: #D8CDE8; /* bordures des cartes, header, footer */
+  --color-border-input: #c9bba6; /* bordures des champs */
+
+  /* Accents */
+  --color-pink: #e8cde8; /* rose : boutons principaux */
+  --color-sage: #5c6f4e; /* vert sauge : mot en italique, loader */
+
+  /* Conseil météo */
+  --color-advice-bg: #e3ebd9;
+  --color-advice-text: #3b4a30;
+
+  /* Stock critique / erreurs / suppression */
+  --color-danger-bg: #f6d5d0;
+  --color-danger-text: #8a2f2f;
+  --color-danger-text-soft: #6b3030; /* petit texte dans le message d'erreur */
+
+  /* Fonds des images de plantes (placeholders) */
+  --tint-green: #cfddbf;
+  --tint-lime: #dde6c4;
+  --tint-yellow: #f0e2b0;
+  --tint-mint: #d3e3d6;
+  --tint-lilac: #e2d4e6;
+  --tint-sand: #e8dcc4;
+
+  /* Polices (à importer depuis Google Fonts) */
+  --font-titleFont: "Cormorant Garamond", serif;
+  --font-bodyFont: "Jost", sans-serif;
+}

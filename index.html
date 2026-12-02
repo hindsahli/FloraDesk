@@ -59,11 +59,88 @@
             météo de la ville.
           </p>
         </section>
-
         <section class="flex flex-col items-center md:p-10 max-w-xl pt-5 mt-5">
           <div
-            class="bg-surfaceCoulor rounded-t-[180px] h-[200px] min-w-[300px] md:h-[300px] w-2/3 md:w-[400px] border border-borderCoulor"
-          ></div>
+            class="bg-surfaceCoulor rounded-t-[180px] rounded-b-[20px] h-[270px] min-w-[300px] md:h-[300px] w-2/3 md:w-[400px] border border-borderCoulor flex flex-col items-center pt-10 px-5"
+          >
+            <label
+              for="ville"
+              class="font-bodyFont text-xs md:text-sm font-thin text-secondCoulor mb-2"
+            >
+              Ville de la pépinière
+            </label>
+
+            <select
+              id="ville"
+              name="ville"
+              class="bg-white border border-borderCoulor rounded-full px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont w-[150px]"
+            >
+              <option value="agadir">Agadir</option>
+              <option value="al-hoceima">Al Hoceïma</option>
+              <option value="beni-mellal">Béni Mellal</option>
+              <option value="berkane">Berkane</option>
+              <option value="berrechid">Berrechid</option>
+              <option value="casablanca">Casablanca</option>
+              <option value="chefchaouen">Chefchaouen</option>
+              <option value="dakhla">Dakhla</option>
+              <option value="el-jadida">El Jadida</option>
+              <option value="errachidia">Errachidia</option>
+              <option value="essaouira">Essaouira</option>
+              <option value="fes">Fès</option>
+              <option value="fnideq">Fnideq</option>
+              <option value="guelmim">Guelmim</option>
+              <option value="ifrane">Ifrane</option>
+              <option value="kenitra">Kénitra</option>
+              <option value="khemisset">Khémisset</option>
+              <option value="khenifra">Khénifra</option>
+              <option value="khouribga">Khouribga</option>
+              <option value="laayoune">Laâyoune</option>
+              <option value="larache">Larache</option>
+              <option value="marrakech">Marrakech</option>
+              <option value="meknes">Meknès</option>
+              <option value="midelt">Midelt</option>
+              <option value="mohammedia">Mohammédia</option>
+              <option value="nador">Nador</option>
+              <option value="ouarzazate">Ouarzazate</option>
+              <option value="oujda">Oujda</option>
+              <option value="rabat">Rabat</option>
+              <option value="safi">Safi</option>
+              <option value="sale">Salé</option>
+              <option value="sefrou">Sefrou</option>
+              <option value="settat">Settat</option>
+              <option value="sidi-kacem">Sidi Kacem</option>
+              <option value="tanger">Tanger</option>
+              <option value="tan-tan">Tan-Tan</option>
+              <option value="temara">Témara</option>
+              <option value="tetouan">Tétouan</option>
+              <option value="tiznit">Tiznit</option>
+            </select>
+
+            <p
+              id="temperature"
+              class="font-titleFont text-5xl md:text-6xl text-PrincipalCoulor mt-3"
+            >
+              --°C
+            </p>
+
+            <p
+              id="weather-details"
+              class="font-bodyFont text-xs md:text-sm font-thin text-secondCoulor mt-1"
+            >
+              Vent -- km/h · Pluie -- mm
+            </p>
+
+            <div
+              class="bg-[#E3EBD9] rounded-xl w-full text-center py-3 px-2 mt-5"
+            >
+              <p
+                id="weather-condition"
+                class="font-bodyFont text-xs md:text-sm md:font-thin text-PrincipalCoulor"
+              >
+                Conseil d'arrosage : en attente des données météo..
+              </p>
+            </div>
+          </div>
         </section>
       </section>
 
@@ -159,14 +236,13 @@
           class="flex flex-col gap-1.5 rounded-t-[100px] md:rounded-t-[140px] rounded-b-[20px] border border-borderCoulor bg-surfaceCoulor p-3 md:p-4"
         >
           <div
-            class=" h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
+            class="h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
           >
             <img
               src="#"
               alt="Monstera deliciosa"
               class="h-full w-full object-cover"
             />
-
           </div>
 
           <h3
@@ -316,13 +392,6 @@
       </section>
     </main>
     <footer></footer>
-    <script>
-      const openForm = document.getElementById("openForm");
-      const plantForm = document.getElementById("plantForm");
-
-      openForm.addEventListener("click", function () {
-        plantForm.classList.remove("hidden");
-      });
-    </script>
+    <script type="module" src="./src/js/main.js"></script>
   </body>
 </html>

@@ -230,76 +230,34 @@
       </section>
 
       <section
+        id="plants-cards"
         class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 md:px-20 pb-10"
-      >
-        <article
-          class="flex flex-col gap-1.5 rounded-t-[100px] md:rounded-t-[140px] rounded-b-[20px] border border-borderCoulor bg-surfaceCoulor p-3 md:p-4"
-        >
-          <div
-            class="h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
-          >
-            <img
-              src="#"
-              alt="Monstera deliciosa"
-              class="h-full w-full object-cover"
-            />
-          </div>
-
-          <h3
-            class="mt-2 text-center font-titleFont text-xl md:text-2xl text-PrincipalCoulor"
-          >
-            Monstera
-          </h3>
-
-          <p
-            class="text-center font-titleFont italic text-sm md:text-base text-secondCoulor"
-          >
-            Monstera deliciosa
-          </p>
-
-          <p
-            class="mt-1 text-center font-bodyFont text-[10px] md:text-sm font-thin text-secondCoulor"
-          >
-            Plante d'intérieur · 12 en stock · 120 DH
-          </p>
-
-          <div class="mt-2 flex flex-col md:flex-row justify-center gap-2">
-            <button
-              type="button"
-              class="rounded-full border border-borderCoulor px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
-            >
-              Modifier
-            </button>
-
-            <button
-              type="button"
-              class="rounded-full bg-pink px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
-            >
-              Supprimer
-            </button>
-          </div>
-        </article>
-      </section>
+      ></section>
 
       <section
         id="plantForm"
         class="hidden fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-5"
       >
         <div
+          id="plant-form-container"
           class="bg-surfaceCoulor rounded-[35px] rounded-t-[140px] md:rounded-t-[180px] w-full max-w-md p-7 md:p-8 pt-18 md:pt-18"
         >
           <p
+            id="plant-form-title"
             class="font-titleFont text-2xl md:text-3xl text-PrincipalCoulor text-center mb-5 italic"
           >
             Ajouter une plante
           </p>
 
-          <form class="font-bodyFont text-xs font-thin text-PrincipalCoulor">
+          <form
+            id="plant-form-content"
+            class="font-bodyFont text-xs font-thin text-PrincipalCoulor"
+          >
             <div class="mb-4">
-              <label for="nom" class="block mb-2">Nom *</label>
+              <label for="plant-name" class="block mb-2">Nom *</label>
               <input
                 type="text"
-                id="nom"
+                id="plant-name"
                 name="nom"
                 placeholder="Nom de la plante"
                 minlength="2"
@@ -308,11 +266,27 @@
               />
             </div>
 
+            <div class="mb-4">
+              <label for="plant-scientific-name" class="block mb-2">
+                Nom scientifique *
+              </label>
+              <input
+                type="text"
+                id="plant-scientific-name"
+                name="scientificName"
+                placeholder="Ex : Mentha piperita"
+                required
+                class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+              />
+            </div>
+
             <div class="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label for="categorie" class="block mb-2">Catégorie *</label>
+                <label for="plant-category" class="block mb-2"
+                  >Catégorie *</label
+                >
                 <select
-                  id="categorie"
+                  id="plant-category"
                   name="categorie"
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
@@ -325,26 +299,44 @@
               </div>
 
               <div>
-                <label for="exposition" class="block mb-2">Exposition *</label>
+                <label for="plant-exposure" class="block mb-2"
+                  >Exposition *</label
+                >
                 <select
-                  id="exposition"
+                  id="plant-exposure"
                   name="exposition"
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 >
-                  <option value="soleil">Plein soleil</option>
-                  <option value="miOmbre">Mi-ombre</option>
-                  <option value="ombre">Ombre</option>
+                  <option value="Plein soleil">Plein soleil</option>
+                  <option value="Mi-ombre">Mi-ombre</option>
+                  <option value="Ombre">Ombre</option>
                 </select>
               </div>
             </div>
 
+            <div class="mb-4">
+              <label for="plant-watering" class="block mb-2">Arrosage *</label>
+              <select
+                id="plant-watering"
+                name="watering"
+                required
+                class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
+              >
+                <option value="Fréquent">Fréquent</option>
+                <option value="Modéré">Modéré</option>
+                <option value="Rare">Rare</option>
+              </select>
+            </div>
+
             <div class="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label for="quantite" class="block mb-2">Quantité *</label>
+                <label for="plant-quantity" class="block mb-2"
+                  >Quantité *</label
+                >
                 <input
                   type="number"
-                  id="quantite"
+                  id="plant-quantity"
                   name="quantite"
                   min="1"
                   required
@@ -353,12 +345,12 @@
               </div>
 
               <div>
-                <label for="prixUnitaire" class="block mb-2">
+                <label for="plant-price" class="block mb-2">
                   Prix unitaire (DH) *
                 </label>
                 <input
                   type="number"
-                  id="prixUnitaire"
+                  id="plant-price"
                   name="prixUnitaire"
                   min="0"
                   required
@@ -368,20 +360,22 @@
             </div>
 
             <div class="mb-5">
-              <label for="image" class="block mb-2">
+              <label for="plant-image" class="block mb-2">
                 URL de l'image (optionnel)
               </label>
               <input
                 type="url"
-                id="image"
+                id="plant-image"
                 name="image"
                 placeholder="https://...."
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               />
             </div>
+
             <div class="flex justify-center">
               <button
                 type="submit"
+                id="save-plant-btn"
                 class="bg-pink rounded-full px-7 py-3 text-base text-PrincipalCoulor italic"
               >
                 Enregistrer

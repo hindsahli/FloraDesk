@@ -1,3 +1,79 @@
+const plantsCards = document.getElementById("plants-cards");
+
+export function renderplantsCards(plants) {
+  plantsCards.innerHTML = "";
+
+  function stock(quantite) {
+    if (quantite > 5) return "en stock";
+    else return "stock critique";
+  }
+
+  plants.forEach((plant) => {
+    plantsCards.innerHTML += `
+    <article
+      id="${plant.id}"
+      class="flex flex-col gap-1.5 rounded-t-[100px] md:rounded-t-[140px] rounded-b-[20px] border border-borderCoulor bg-surfaceCoulor p-3 md:p-4"
+    >
+      <div
+        class="relative h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
+      >
+        <span
+          class="absolute top-2 left-1/2 -translate-x-1/2 rounded-full bg-pink px-3 py-1 text-[10px] text-PrincipalCoulor font-bodyFont"
+        >
+          ${stock(plant.quantity)}
+        </span>
+
+        <img
+          src="${plant.image}"
+          alt="${plant.scientificName}"
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <h3
+        class="mt-2 text-center font-titleFont text-xl md:text-2xl text-PrincipalCoulor"
+      >
+        ${plant.name}
+      </h3>
+
+      <p
+        class="text-center font-titleFont italic text-sm md:text-base text-secondCoulor"
+      >
+        ${plant.scientificName}
+      </p>
+
+      <p
+        class="mt-1 text-center font-bodyFont text-[10px] md:text-sm font-thin text-secondCoulor"
+      >
+        ${plant.category} · ${plant.quantity} en stock · ${plant.price} DH
+      </p>
+
+      <p
+        class="text-center font-bodyFont text-[10px] md:text-sm font-thin text-secondCoulor"
+      >
+        Arrosage : ${plant.watering}
+      </p>
+
+      <div class="mt-2 flex flex-col md:flex-row justify-center gap-2">
+        <button
+          type="button"
+          class="rounded-full border border-borderCoulor px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
+        >
+          Modifier
+        </button>
+
+        <button
+          type="button"
+          class="rounded-full bg-pink px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
+        >
+          Supprimer
+        </button>
+      </div>
+    </article>
+  `;
+  });
+}
+
 const temperature = document.getElementById("temperature");
 const weatherDetails = document.getElementById("weather-details");
 const weatherCondition = document.getElementById("weather-condition");

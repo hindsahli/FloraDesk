@@ -56,6 +56,7 @@ export function renderplantsCards(plants) {
 
       <div class="mt-2 flex flex-col md:flex-row justify-center gap-2">
         <button
+          id="edit-${plant.id}"
           type="button"
           class="rounded-full border border-borderCoulor px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
         >
@@ -63,6 +64,7 @@ export function renderplantsCards(plants) {
         </button>
 
         <button
+          id="delete-${plant.id}"
           type="button"
           class="rounded-full bg-pink px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
         >

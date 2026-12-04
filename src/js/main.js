@@ -29,7 +29,6 @@ openForm.addEventListener("click", function () {
 
 plantFormContent.addEventListener("submit", function (e) {
   e.preventDefault();
-
   if (editingPlantId !== null) {
     let plantToEdit;
 
@@ -39,6 +38,7 @@ plantFormContent.addEventListener("submit", function (e) {
         break;
       }
     }
+
     plantToEdit.name = document.getElementById("plant-name").value;
     plantToEdit.scientificName = document.getElementById(
       "plant-scientific-name",
@@ -68,8 +68,8 @@ plantFormContent.addEventListener("submit", function (e) {
     allPlants.push(newPlant);
   }
   renderplantsCards(allPlants);
-  renderTableauDeBoard(allPlants);
   handleEditButtons();
+
   plantFormContent.reset();
   plantForm.classList.add("hidden");
 });
@@ -95,7 +95,24 @@ function handleEditButtons() {
   });
 }
 
-const villeInput = document.getElementById("ville");
+function handleEditButtons() {
+  allPlants.forEach((plant) => {
+    const editButton = document.getElementById(`edit-${plant.id}`);
+    editButton.addEventListener("click", function () {
+        editingPlantId = plant.id;
+      plantForm.classList.remove("hidden");
+      document.getElementById("plant-name").value = plant.name;
+      document.getElementById("plant-scientific-name").value =
+        plant.scientificName;
+      document.getElementById("plant-category").value = plant.category;
+      document.getElementById("plant-exposure").value = plant.exposition;
+      document.getElementById("plant-watering").value = plant.watering;
+      document.getElementById("plant-quantity").value = plant.quantity;
+      document.getElementById("plant-price").value = plant.price;
+      document.getElementById("plant-image").value = plant.image;
+    });
+  });
+}
 
 villeInput.addEventListener("change", async function () {
   try {
@@ -109,11 +126,9 @@ villeInput.addEventListener("change", async function () {
 
 async function init() {
   const plants = await loadPlantesData();
-
-  if (plants) {
+  if (allPlants) {
     allPlants = plants;
     renderplantsCards(allPlants);
-    renderTableauDeBoard(allPlants);
     handleEditButtons();
   }
 }

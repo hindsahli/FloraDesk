@@ -1,10 +1,11 @@
-const plantsUrl = "http://localhost:3000/plants";
 export async function getPlantsData() {
-  const response = await fetch(plantsUrl);
+  const response = await fetch("./plants.json");
   if (!response.ok) {
     throw new Error("Impossible de charger la liste des plantes.");
   }
-  return response.json();
+  const data = await response.json();
+
+  return data.plants;
 }
 
 async function getCityCoordinates(city) {

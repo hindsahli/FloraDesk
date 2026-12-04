@@ -1,3 +1,5 @@
+import { references, unites, inventaire } from "./calculator.js";
+
 const plantsCards = document.getElementById("plants-cards");
 
 export function renderplantsCards(plants) {
@@ -87,6 +89,8 @@ export function renderWeather(weatherData) {
   if (weatherData.precipitation > 0) {
     weatherCondition.textContent =
       "Risque de pluie : réduire l'arrosage extérieur.";
+  } else if (weatherData.windSpeed > 30) {
+    weatherCondition.textContent = "Vent fort : protégez vos plantes.";
   } else if (weatherData.temperature > 30) {
     weatherCondition.textContent =
       "Temps chaud : surveiller l'humidité du sol.";
@@ -94,4 +98,24 @@ export function renderWeather(weatherData) {
     weatherCondition.textContent =
       "Conditions normales : maintenir un arrosage adapté.";
   }
+}
+
+export function renderTableauDeBoard(allPlants) {
+  const referencesElement = document.getElementById("references");
+  const referencesLoading = document.getElementById("references-loading");
+
+  const unitesElement = document.getElementById("unites");
+  const unitesLoading = document.getElementById("unites-loading");
+
+  const inventaireElement = document.getElementById("inventaire");
+  const inventaireLoading = document.getElementById("inventaire-loading");
+
+  referencesElement.textContent = references(allPlants);
+  referencesLoading.classList.add("hidden");
+
+  unitesElement.textContent = unites(allPlants);
+  unitesLoading.classList.add("hidden");
+
+  inventaireElement.textContent = inventaire(allPlants);
+  inventaireLoading.classList.add("hidden");
 }

@@ -1,5 +1,9 @@
 import { getPlantsData, weatherData } from "./api.js";
-import { renderplantsCards, renderWeather } from "./render.js";
+import {
+  renderplantsCards,
+  renderWeather,
+  renderTableauDeBoard,
+} from "./render.js";
 
 let allPlants = [];
 let editingPlantId = null;
@@ -65,6 +69,7 @@ plantFormContent.addEventListener("submit", function (e) {
     allPlants.push(newPlant);
   }
   renderplantsCards(allPlants);
+  renderTableauDeBoard(allPlants);
   handleEditButtons();
 
   plantFormContent.reset();
@@ -75,7 +80,7 @@ function handleEditButtons() {
   allPlants.forEach((plant) => {
     const editButton = document.getElementById(`edit-${plant.id}`);
     editButton.addEventListener("click", function () {
-        editingPlantId = plant.id;
+      editingPlantId = plant.id;
       plantForm.classList.remove("hidden");
       document.getElementById("plant-name").value = plant.name;
       document.getElementById("plant-scientific-name").value =
@@ -102,9 +107,10 @@ villeInput.addEventListener("change", async function () {
 
 async function init() {
   const plants = await loadPlantesData();
-  if (allPlants) {
+  if (plants) {
     allPlants = plants;
     renderplantsCards(allPlants);
+    renderTableauDeBoard(allPlants);
     handleEditButtons();
   }
 }

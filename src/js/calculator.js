@@ -15,5 +15,5 @@ export function inventaire(allPlants) {
   for (let i = 0; i < allPlants.length; i++) {
     total = total + allPlants[i].quantity * allPlants[i].price;
   }
-  return total+" MAD";
+  return total.toFixed(2) + " MAD";
 }

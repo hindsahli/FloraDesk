@@ -299,14 +299,13 @@
 
             <div class="mb-4">
               <label for="plant-scientific-name" class="block mb-2">
-                Nom scientifique *
+                Nom scientifique
               </label>
               <input
                 type="text"
                 id="plant-scientific-name"
                 name="scientificName"
                 placeholder="Ex : Mentha piperita"
-                required
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               />
             </div>
@@ -331,12 +330,11 @@
 
               <div>
                 <label for="plant-exposure" class="block mb-2"
-                  >Exposition *</label
-                >
+                  >Exposition
+                </label>
                 <select
                   id="plant-exposure"
                   name="exposition"
-                  required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 >
                   <option value="Plein soleil">Plein soleil</option>
@@ -347,11 +345,10 @@
             </div>
 
             <div class="mb-4">
-              <label for="plant-watering" class="block mb-2">Arrosage *</label>
+              <label for="plant-watering" class="block mb-2">Arrosage </label>
               <select
                 id="plant-watering"
                 name="watering"
-                required
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               >
                 <option value="Fréquent">Fréquent</option>
@@ -383,7 +380,7 @@
                   type="number"
                   id="plant-price"
                   name="prixUnitaire"
-                  min="0"
+                  step="any"
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 />
@@ -392,7 +389,7 @@
 
             <div class="mb-5">
               <label for="plant-image" class="block mb-2">
-                URL de l'image (optionnel)
+                URL de l'image 
               </label>
               <input
                 type="url"

@@ -3,7 +3,9 @@ export async function getPlantsData() {
   if (!response.ok) {
     throw new Error("Impossible de charger la liste des plantes.");
   }
-  return response.json();
+  const data = await response.json();
+
+  return data.plants;
 }
 
 async function getCityCoordinates(city) {

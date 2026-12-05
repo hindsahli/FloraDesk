@@ -3,6 +3,7 @@ import {
   renderplantsCards,
   renderWeather,
   renderTableauDeBoard,
+  renderDeleteConfirmation,
 } from "./render.js";
 
 let allPlants = [];
@@ -106,19 +107,43 @@ function handledeleteButtons() {
       deleteButton.addEventListener("click", function () {
         deletedPlantId = plant.id;
 
-        for (let i = 0; i < allPlants.length; i++) {
-          if (allPlants[i].id === deletedPlantId) {
-            allPlants.splice(i, 1);
-            break;
-          }
-        }
+        renderDeleteConfirmation();
 
-        deletedPlantId = null;
+        document
+          .getElementById("delete-confirmation")
+          .classList.remove("hidden");
 
-        renderplantsCards(allPlants);
-        renderTableauDeBoard(allPlants);
-        handleEditButtons();
-        handledeleteButtons();
+        document
+          .getElementById("cancel-delete")
+          .addEventListener("click", function () {
+            document
+              .getElementById("delete-confirmation")
+              .classList.add("hidden");
+
+            deletedPlantId = null;
+          });
+
+        document
+          .getElementById("confirm-delete")
+          .addEventListener("click", function () {
+            for (let i = 0; i < allPlants.length; i++) {
+              if (allPlants[i].id === deletedPlantId) {
+                allPlants.splice(i, 1);
+                break;
+              }
+            }
+
+            deletedPlantId = null;
+
+            document
+              .getElementById("delete-confirmation")
+              .classList.add("hidden");
+
+            renderplantsCards(allPlants);
+            renderTableauDeBoard(allPlants);
+            handleEditButtons();
+            handledeleteButtons();
+          });
       });
     }
   });

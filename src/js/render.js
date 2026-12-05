@@ -19,11 +19,11 @@ export function renderplantsCards(plants) {
       <div
         class="relative h-[150px] md:h-[200px] overflow-hidden rounded-t-[90px] md:rounded-t-[120px] rounded-b-xl bg-[#CFDDBF]"
       >
-        <span
+        <p
           class="absolute top-2 left-1/2 -translate-x-1/2 rounded-full bg-pink px-3 py-1 text-[10px] text-PrincipalCoulor font-bodyFont"
         >
           ${stock(plant.quantity)}
-        </span>
+        </p>
 
         <img
           src="${plant.image}"
@@ -68,7 +68,7 @@ export function renderplantsCards(plants) {
         <button
           id="delete-${plant.id}"
           type="button"
-          class="rounded-full bg-pink px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
+         class="rounded-full border border-borderCoulor px-2 md:px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont"
         >
           Supprimer
         </button>
@@ -76,6 +76,43 @@ export function renderplantsCards(plants) {
     </article>
   `;
   });
+}
+
+export function renderDeleteConfirmation() {
+  const confirmationContainer = document.getElementById("delete-confirmation");
+
+  confirmationContainer.innerHTML = `
+    <div class="bg-surfaceCoulor rounded-[30px] rounded-t-[100px] w-full max-w-sm p-8 pt-12 border border-borderCoulor">
+
+      <p class="font-titleFont text-2xl text-PrincipalCoulor text-center mb-3 italic">
+        Confirmer la suppression ?
+      </p>
+
+      <p class="font-bodyFont text-sm font-thin text-secondCoulor text-center mb-7">
+        Êtes-vous sûr de vouloir supprimer cette plante de votre inventaire ?
+      </p>
+
+      <div class="flex justify-center gap-3">
+
+        <button
+          type="button"
+          id="cancel-delete"
+          class="rounded-full border border-borderCoulor bg-pink px-6 py-3 text-sm text-PrincipalCoulor font-bodyFont"
+        >
+          Annuler
+        </button>
+
+        <button
+          type="button"
+          id="confirm-delete"
+          class="rounded-full border border-borderCoulor bg-pink px-6 py-3 text-sm text-PrincipalCoulor font-bodyFont"
+        >
+          Confirmer
+        </button>
+
+      </div>
+    </div>
+  `;
 }
 
 const temperature = document.getElementById("temperature");

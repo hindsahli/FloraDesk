@@ -71,6 +71,7 @@ plantFormContent.addEventListener("submit", function (e) {
   renderplantsCards(allPlants);
   renderTableauDeBoard(allPlants);
   handleEditButtons();
+  handledeleteButtons();
 
   plantFormContent.reset();
   plantForm.classList.add("hidden");
@@ -95,6 +96,33 @@ function handleEditButtons() {
   });
 }
 
+let deletedPlantId = null;
+
+function handledeleteButtons() {
+  allPlants.forEach((plant) => {
+    const deleteButton = document.getElementById(`delete-${plant.id}`);
+
+    if (deleteButton) {
+      deleteButton.addEventListener("click", function () {
+        deletedPlantId = plant.id;
+
+        for (let i = 0; i < allPlants.length; i++) {
+          if (allPlants[i].id === deletedPlantId) {
+            allPlants.splice(i, 1);
+            break;
+          }
+        }
+
+        deletedPlantId = null;
+
+        renderplantsCards(allPlants);
+        renderTableauDeBoard(allPlants);
+        handleEditButtons();
+        handledeleteButtons();
+      });
+    }
+  });
+}
 villeInput.addEventListener("change", async function () {
   try {
     let selectedCity = villeInput.value;
@@ -112,6 +140,7 @@ async function init() {
     renderplantsCards(allPlants);
     renderTableauDeBoard(allPlants);
     handleEditButtons();
+    handledeleteButtons();
   }
 }
 

@@ -29,10 +29,10 @@ async function getWeather(city) {
   let cityCoordinates = await cityData(city);
   let weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${cityCoordinates.latitude}&longitude=${cityCoordinates.longitude}&current=temperature_2m,precipitation,wind_speed_10m,weather_code`;
   const response = await fetch(weatherUrl);
-  const data = await response.json();
   if (!response.ok) {
     throw new Error("Impossible de récupérer la météo");
   }
+  const data = await response.json();
 
   return data;
 }
@@ -46,3 +46,4 @@ export async function weatherData(city) {
   };
   return weatherInformation;
 }
+

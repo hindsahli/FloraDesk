@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="./src/css/output.css" />
-    <title>Document</title>
+    <title>FloraDesk</title>
   </head>
   <body>
     <header
@@ -18,9 +18,9 @@
       <div
         class="hidden md:flex items-center justify-between gap-3 md:gap-4 lg:gap-5 text-PrincipalCoulor font-bodyFont text-sm md:text-base"
       >
-        <a href="#">Tableau de bord</a>
-        <a href="#">Météo</a>
-        <a href="#">Inventaire</a>
+        <a href="#Tableau-de-bord">Tableau de bord</a>
+        <a href="#weather">Météo</a>
+        <a href="#inventaire">Inventaire</a>
       </div>
       <div>
         <button
@@ -59,7 +59,10 @@
             météo de la ville.
           </p>
         </section>
-        <section class="flex flex-col items-center md:p-10 max-w-xl pt-5 mt-5">
+        <section
+          id="weather"
+          class="flex flex-col items-center md:p-10 max-w-xl pt-5 mt-5"
+        >
           <div
             class="bg-surfaceCoulor rounded-t-[180px] rounded-b-[20px] h-[270px] min-w-[300px] md:h-[300px] w-2/3 md:w-[400px] border border-borderCoulor flex flex-col items-center pt-10 px-5"
           >
@@ -146,6 +149,7 @@
       </section>
 
       <section
+        id="Tableau-de-bord"
         class="grid grid-cols-2 md:grid-cols-3 gap-3 px-13 py-6 mt-5 md:mx-13"
       >
         <div
@@ -207,7 +211,7 @@
         </div>
       </section>
 
-      <section class="px-4 md:px-8 py-8 md:mx-17">
+      <section id = "inventaire" class="px-4 md:px-8 py-8 md:mx-17">
         <p class="font-titleFont text-3xl text-PrincipalCoulor mb-5">
           Notre inventaire
         </p>
@@ -237,9 +241,10 @@
             >
               <option value="all">Toutes</option>
               <option value="Aromatique">Aromatique</option>
-              <option value="planteInterieur">Plante d'intérieur</option>
-              <option value="arbreFruitier">Arbre fruitier</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
               <option value="Succulente">Succulente</option>
+              <option value="Plante ornementale">Plante ornementale</option>
             </select>
           </div>
 
@@ -250,11 +255,8 @@
               class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
             >
               <option value="name-asc">Nom (A-Z)</option>
-              <option value="name-desc">Nom (Z-A)</option>
               <option value="price-asc">Prix croissant</option>
-              <option value="price-desc">Prix décroissant</option>
               <option value="qty-asc">Quantité croissante</option>
-              <option value="qty-desc">Quantité décroissante</option>
             </select>
           </div>
         </div>
@@ -295,6 +297,7 @@
                 required
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               />
+              <p id="name-error" class="text-red-500 text-xs mt-1"></p>
             </div>
 
             <div class="mb-4">
@@ -325,6 +328,7 @@
                   <option value="planteInterieur">Plante d'intérieur</option>
                   <option value="arbreFruitier">Arbre fruitier</option>
                   <option value="Succulente">Succulente</option>
+                  <option value="ornementale">Plante ornementale</option>
                 </select>
               </div>
 
@@ -370,6 +374,7 @@
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 />
+                <p id="quantity-error" class="text-red-500 text-xs mt-1"></p>
               </div>
 
               <div>
@@ -384,6 +389,7 @@
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 />
+                <p id="price-error" class="text-red-500 text-xs mt-1"></p>
               </div>
             </div>
 
@@ -418,21 +424,21 @@
       ></section>
     </main>
 
-<footer
-  class="bg-background flex flex-col md:flex-row justify-between items-center gap-3 px-4 py-5 md:px-8 md:py-6 lg:px-20 lg:py-7 border-t border-borderCoulor"
->
-  <p class="font-titleFont text-PrincipalCoulor text-xl md:text-2xl">
-    FloraDesk
-  </p>
+    <footer
+      class="bg-background flex flex-col md:flex-row justify-between items-center gap-3 px-4 py-5 md:px-8 md:py-6 lg:px-20 lg:py-7 border-t border-borderCoulor"
+    >
+      <p class="font-titleFont text-PrincipalCoulor text-xl md:text-2xl">
+        FloraDesk
+      </p>
 
-  <p class="font-bodyFont text-secondCoulor text-xs md:text-sm text-center">
-    Gérez votre pépinière simplement, plante après plante.
-  </p>
+      <p class="font-bodyFont text-secondCoulor text-xs md:text-sm text-center">
+        Gérez votre pépinière simplement, plante après plante.
+      </p>
 
-  <p class="font-bodyFont text-secondCoulor text-xs md:text-sm">
-    © 2026 FloraDesk
-  </p>
-</footer>
+      <p class="font-bodyFont text-secondCoulor text-xs md:text-sm">
+        © 2026 FloraDesk
+      </p>
+    </footer>
 
     <script type="module" src="./src/js/main.js"></script>
   </body>

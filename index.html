@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,266 +7,308 @@
     <title>FloraDesk</title>
   </head>
   <body>
+    <!-- HEADER -->
     <header
       class="bg-background flex justify-between items-center px-4 py-3 md:px-8 md:py-4 lg:px-20 lg:py-5 border-b border-borderCoulor"
     >
-      <div>
-        <p class="font-titleFont text-PrincipalCoulor text-xl md:text-2xl">
-          FloraDesk
-        </p>
-      </div>
-      <div
-        class="hidden md:flex items-center justify-between gap-3 md:gap-4 lg:gap-5 text-PrincipalCoulor font-bodyFont text-sm md:text-base"
+      <a href="#" class="flex items-center">
+        <img
+          src="./src/image/floraDeask.png"
+          alt="FloraDesk"
+          class="h-14 md:h-16"
+        />
+      </a>
+
+      <nav
+        aria-label="Main navigation"
+        class="hidden md:flex items-center gap-5 lg:gap-7 text-PrincipalCoulor font-bodyFont text-sm md:text-base"
       >
-        <a href="#Tableau-de-bord">Tableau de bord</a>
-        <a href="#weather">Météo</a>
-        <a href="#inventaire">Inventaire</a>
-      </div>
-      <div>
-        <button
-          id="openForm"
-          type="button"
-          class="bg-pink rounded-full px-6 py-3 md:px-4 md:py-2.5 lg:px-6 lg:py-3 text-sm md:text-base text-PrincipalCoulor font-bodyFont"
+        <a
+          href="#inventory"
+          class="relative py-2 transition-all duration-300 hover:text-secondCoulor after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-secondCoulor after:transition-all after:duration-300 hover:after:w-full"
         >
-          + Ajouter une plante
-        </button>
-      </div>
-    </header>
-    <main class="bg-background">
-      <section
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 md:gap-20 pt-5 md:flex md:justify-between md:mr-20"
+          Plants
+        </a>
+
+        <a
+          href="#weather"
+          class="relative py-2 transition-all duration-300 hover:text-secondCoulor after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-secondCoulor after:transition-all after:duration-300 hover:after:w-full"
+        >
+          Weather
+        </a>
+
+        <a
+          href="#footer"
+          class="relative py-2 transition-all duration-300 hover:text-secondCoulor after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-secondCoulor after:transition-all after:duration-300 hover:after:w-full"
+        >
+          Contact
+        </a>
+      </nav>
+
+      <button
+        id="openForm"
+        type="button"
+        class="bg-pink rounded-full px-4 py-2.5 lg:px-6 lg:py-3 text-sm md:text-base text-PrincipalCoulor font-bodyFont cursor-pointer border-2 border-transparent transition-all duration-300 ease-in-out hover:bg-[#F2DFF2] hover:border-[#BFA5BF]"
       >
-        <section class="md:flex-col md:items-center md:p-10 max-w-xl md:m-11">
+        + Add a plant
+      </button>
+    </header>
+
+    <main class="bg-background">
+      <!-- HERO + WEATHER -->
+      <section
+        class="max-w-6xl mx-auto px-4 md:px-6 py-10 md:py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-10 md:gap-12"
+      >
+        <div class="md:flex-1 max-w-xl">
           <p
-            class="hidden md:block md:ml-7 text-secondCoulor font-bodyFont font-thin text-base"
+            class="hidden md:block uppercase tracking-widest text-secondCoulor font-bodyFont text-sm mb-3"
           >
-            PÉPINIÈRE · INVENTAIRE DU JOUR
+            Nursery · Daily inventory
           </p>
+
+          <h1
+            class="font-titleFont text-4xl md:text-6xl leading-tight text-PrincipalCoulor"
+          >
+            Every plant,
+            <span class="block italic text-secondCoulor">accounted for.</span>
+          </h1>
+
           <p
-            class="mt-5 ml-4 md:ml-7 font-titleFont text-4xl md:text-5xl text-PrincipalCoulor"
+            class="hidden md:block mt-5 text-secondCoulor font-bodyFont text-lg leading-relaxed"
           >
-            Chaque plante,
+            Track your stock, identify shortages, and adjust watering
+            according to the city's weather.
           </p>
-          <p
-            class="ml-3 md:ml-6 font-titleFont italic text-4xl md:text-5xl text-secondCoulor md:pb-5"
-          >
-            bien comptée.
-          </p>
-          <p
-            class="hidden md:block md:ml-7 text-secondCoulor font-thin font-bodyFont text-base"
-          >
-            Suivez vos stocks, repérez les ruptures et adaptez l'arrosage à la
-            météo de la ville.
-          </p>
-        </section>
+        </div>
+
+        <!-- Arch-shaped weather widget -->
         <section
           id="weather"
-          class="flex flex-col items-center md:p-10 max-w-xl pt-5 mt-5"
+          aria-label="Nursery weather"
+          class="bg-surfaceCoulor rounded-t-[180px] rounded-b-[20px] border border-borderCoulor w-full max-w-sm mx-auto md:mx-0 md:w-[380px] px-5 pt-12 pb-6 flex flex-col items-center text-center"
         >
-          <div
-            class="bg-surfaceCoulor rounded-t-[180px] rounded-b-[20px] h-[270px] min-w-[300px] md:h-[300px] w-2/3 md:w-[400px] border border-borderCoulor flex flex-col items-center pt-10 px-5"
+          <label
+            for="ville"
+            class="font-bodyFont text-sm text-secondCoulor mb-2"
           >
-            <label
-              for="ville"
-              class="font-bodyFont text-xs md:text-sm font-thin text-secondCoulor mb-2"
-            >
-              Ville de la pépinière
-            </label>
+            Nursery location
+          </label>
 
-            <select
-              id="ville"
-              name="ville"
-              class="bg-white border border-borderCoulor rounded-full px-4 py-2 text-xs md:text-sm text-PrincipalCoulor font-bodyFont w-[150px]"
-            >
-              <option value="agadir">Agadir</option>
-              <option value="al-hoceima">Al Hoceïma</option>
-              <option value="beni-mellal">Béni Mellal</option>
-              <option value="berkane">Berkane</option>
-              <option value="berrechid">Berrechid</option>
-              <option value="casablanca">Casablanca</option>
-              <option value="chefchaouen">Chefchaouen</option>
-              <option value="dakhla">Dakhla</option>
-              <option value="el-jadida">El Jadida</option>
-              <option value="errachidia">Errachidia</option>
-              <option value="essaouira">Essaouira</option>
-              <option value="fes">Fès</option>
-              <option value="fnideq">Fnideq</option>
-              <option value="guelmim">Guelmim</option>
-              <option value="ifrane">Ifrane</option>
-              <option value="kenitra">Kénitra</option>
-              <option value="khemisset">Khémisset</option>
-              <option value="khenifra">Khénifra</option>
-              <option value="khouribga">Khouribga</option>
-              <option value="laayoune">Laâyoune</option>
-              <option value="larache">Larache</option>
-              <option value="marrakech">Marrakech</option>
-              <option value="meknes">Meknès</option>
-              <option value="midelt">Midelt</option>
-              <option value="mohammedia">Mohammédia</option>
-              <option value="nador">Nador</option>
-              <option value="ouarzazate">Ouarzazate</option>
-              <option value="oujda">Oujda</option>
-              <option value="rabat">Rabat</option>
-              <option value="safi">Safi</option>
-              <option value="sale">Salé</option>
-              <option value="sefrou">Sefrou</option>
-              <option value="settat">Settat</option>
-              <option value="sidi-kacem">Sidi Kacem</option>
-              <option value="tanger">Tanger</option>
-              <option value="tan-tan">Tan-Tan</option>
-              <option value="temara">Témara</option>
-              <option value="tetouan">Tétouan</option>
-              <option value="tiznit">Tiznit</option>
-              <option value="youssoufia">Youssoufia</option>
-            </select>
+          <select
+            id="ville"
+            name="ville"
+            class="bg-white border border-borderCoulor rounded-full px-4 py-2 min-h-11 text-sm text-PrincipalCoulor font-bodyFont w-44"
+          >
+            <option value="agadir">Agadir</option>
+            <option value="al-hoceima">Al Hoceima</option>
+            <option value="beni-mellal">Beni Mellal</option>
+            <option value="berkane">Berkane</option>
+            <option value="berrechid">Berrechid</option>
+            <option value="casablanca">Casablanca</option>
+            <option value="chefchaouen">Chefchaouen</option>
+            <option value="dakhla">Dakhla</option>
+            <option value="el-jadida">El Jadida</option>
+            <option value="errachidia">Errachidia</option>
+            <option value="essaouira">Essaouira</option>
+            <option value="fes">Fez</option>
+            <option value="fnideq">Fnideq</option>
+            <option value="guelmim">Guelmim</option>
+            <option value="ifrane">Ifrane</option>
+            <option value="kenitra">Kenitra</option>
+            <option value="khemisset">Khemisset</option>
+            <option value="khenifra">Khenifra</option>
+            <option value="khouribga">Khouribga</option>
+            <option value="laayoune">Laayoune</option>
+            <option value="larache">Larache</option>
+            <option value="marrakech">Marrakech</option>
+            <option value="meknes">Meknes</option>
+            <option value="midelt">Midelt</option>
+            <option value="mohammedia">Mohammedia</option>
+            <option value="nador">Nador</option>
+            <option value="ouarzazate">Ouarzazate</option>
+            <option value="oujda">Oujda</option>
+            <option value="rabat">Rabat</option>
+            <option value="safi">Safi</option>
+            <option value="sale">Sale</option>
+            <option value="sefrou">Sefrou</option>
+            <option value="settat">Settat</option>
+            <option value="sidi-kacem">Sidi Kacem</option>
+            <option value="tanger">Tangier</option>
+            <option value="tan-tan">Tan-Tan</option>
+            <option value="temara">Temara</option>
+            <option value="tetouan">Tetouan</option>
+            <option value="tiznit">Tiznit</option>
+            <option value="youssoufia">Youssoufia</option>
+          </select>
 
+          <!-- Loading / error states -->
+          <p
+            id="weather-loader"
+            role="status"
+            class="hidden mt-3 font-bodyFont text-sm text-secondCoulor"
+          >
+            Loading...
+          </p>
+
+          <p
+            id="weather-error"
+            role="alert"
+            class="hidden mt-3 rounded-xl bg-[#F6D5D0] px-3 py-2 font-bodyFont text-sm text-[#8A2F2F]"
+          ></p>
+
+          <p
+            id="temperature"
+            class="font-titleFont text-6xl md:text-7xl text-PrincipalCoulor mt-3"
+          >
+            --°C
+          </p>
+
+          <p
+            id="weather-details"
+            class="font-bodyFont text-sm text-secondCoulor mt-1"
+          >
+            Wind -- km/h · Rain -- mm
+          </p>
+
+          <div class="bg-[#E3EBD9] rounded-2xl w-full py-3 px-3 mt-5">
             <p
-              id="temperature"
-              class="font-titleFont text-5xl md:text-6xl text-PrincipalCoulor mt-3"
+              id="weather-condition"
+              aria-live="polite"
+              class="font-bodyFont text-sm text-[#3B4A30]"
             >
-              --°C
+              Watering advice: waiting for weather data...
             </p>
-
-            <p
-              id="weather-details"
-              class="font-bodyFont text-xs md:text-sm font-thin text-secondCoulor mt-1"
-            >
-              Vent -- km/h · Pluie -- mm
-            </p>
-
-            <div
-              class="bg-[#E3EBD9] rounded-xl w-full text-center py-3 px-2 mt-5"
-            >
-              <p
-                id="weather-condition"
-                class="font-bodyFont text-xs md:text-sm md:font-thin text-PrincipalCoulor"
-              >
-                Conseil d'arrosage : en attente des données météo..
-              </p>
-            </div>
           </div>
         </section>
       </section>
 
+      <!-- KPIs -->
       <section
         id="Tableau-de-bord"
-        class="grid grid-cols-2 md:grid-cols-3 gap-3 px-13 py-6 mt-5 md:mx-13"
+        aria-label="Key performance indicators"
+        class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 px-4 md:px-6 pb-10 md:pb-14"
       >
         <div
-          class="col-span-1 bg-surfaceCoulor h-25 rounded-tl-[20px] md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+          class="bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p
-            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
-          >
-            Références
-          </p>
+          <p class="font-bodyFont text-sm text-secondCoulor">References</p>
           <p
             id="references"
-            class="text-center font-titleFont text-2xl md:text-3xl text-secondCoulor mt-3"
+            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
           ></p>
           <p
             id="references-loading"
-            class="text-center font-bodyFont text-sm md:text-base text-secondCoulor mt-3"
+            class="font-bodyFont text-sm text-secondCoulor mt-2"
           >
-            Calcul de la quantité totale....
+            Counting references...
           </p>
         </div>
+
         <div
-          class="col-span-1 bg-surfaceCoulor rounded-tr-[20px] h-25 md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+          class="bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p
-            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
-          >
-            Unités
-          </p>
+          <p class="font-bodyFont text-sm text-secondCoulor">Units</p>
           <p
             id="unites"
-            class="text-center font-titleFont text-2xl md:text-3xl text-secondCoulor mt-3"
+            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
           ></p>
           <p
             id="unites-loading"
-            class="text-center font-bodyFont text-sm md:text-base text-secondCoulor mt-3"
+            class="font-bodyFont text-sm text-secondCoulor mt-2"
           >
-            Calcul de la quantité totale....
+            Calculating total quantity...
           </p>
         </div>
+
         <div
-          class="col-span-2 md:col-span-1 bg-surfaceCoulor rounded-b-[20px] h-25 md:h-30 md:rounded-[20px] p-4 border border-borderCoulor"
+          class="col-span-2 md:col-span-1 bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p
-            class="text-center font-bodyFont text-xs md:text-sm font-thin text-secondCoulor"
-          >
-            Valeur de l'inventaire
+          <p class="font-bodyFont text-sm text-secondCoulor">
+            Inventory value
           </p>
           <p
             id="inventaire"
-            class="text-center font-titleFont text-2xl md:text-3xl text-secondCoulor mt-3"
+            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
           ></p>
           <p
             id="inventaire-loading"
-            class="text-center font-bodyFont text-sm md:text-base text-secondCoulor mt-3"
+            class="font-bodyFont text-sm text-secondCoulor mt-2"
           >
-            Calcul de la valeur du stock...
+            Calculating stock value...
           </p>
         </div>
       </section>
 
-      <section id = "inventaire" class="px-4 md:px-8 py-8 md:mx-17">
-        <p class="font-titleFont text-3xl text-PrincipalCoulor mb-5">
-          Notre inventaire
-        </p>
+      <!-- SEARCH / FILTER / SORT -->
+      <section
+        id="inventory"
+        aria-label="Inventory"
+        class="max-w-6xl mx-auto px-4 md:px-6"
+      >
+        <h2
+          class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mb-6"
+        >
+          Our inventory
+        </h2>
 
         <div
-          class="grid grid-cols-2 md:grid-cols-3 gap-3 font-bodyFont text-xs font-thin text-PrincipalCoulor"
+          class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 font-bodyFont text-sm text-PrincipalCoulor"
         >
           <div class="col-span-2 md:col-span-1">
-            <label for="search" class="block mb-2 md:text-sm">
-              Rechercher
+            <label for="search" class="block mb-2 text-secondCoulor">
+              Search
             </label>
             <input
-              type="text"
+              type="search"
               id="search"
-              placeholder="Nom commun ou scientifique"
-              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+              placeholder="Common or scientific name"
+              class="w-full min-h-11 border border-borderCoulor rounded-full px-5 py-3 bg-white"
             />
           </div>
 
           <div class="col-span-1">
-            <label for="categorieFilter" class="block mb-2 md:text-sm">
-              Catégorie
+            <label for="categorieFilter" class="block mb-2 text-secondCoulor">
+              Category
             </label>
             <select
               id="categorieFilter"
-              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+              class="w-full min-h-11 border border-borderCoulor rounded-full px-5 py-3 bg-white"
             >
-              <option value="all">Toutes</option>
-              <option value="Aromatique">Aromatique</option>
-              <option value="Plante d'intérieur">Plante d'intérieur</option>
-              <option value="Arbre fruitier">Arbre fruitier</option>
-              <option value="Succulente">Succulente</option>
-              <option value="Plante ornementale">Plante ornementale</option>
+              <option value="all">All categories</option>
+              <option value="Aromatic">Aromatic</option>
+              <option value="Indoor Plant">Indoor Plant</option>
+              <option value="Fruit Tree">Fruit Tree</option>
+              <option value="Succulent">Succulent</option>
+              <option value="Ornamental Plant">Ornamental Plant</option>
             </select>
           </div>
 
           <div class="col-span-1">
-            <label for="sort" class="block mb-2 md:text-sm"> Trier par </label>
+            <label for="sort" class="block mb-2 text-secondCoulor">
+              Sort by
+            </label>
             <select
               id="sort"
-              class="w-full border border-borderCoulor rounded-xl p-3 bg-surfaceCoulor"
+              class="w-full min-h-11 border border-borderCoulor rounded-full px-5 py-3 bg-white"
             >
-              <option value="name-asc">Nom (A-Z)</option>
-              <option value="price-asc">Prix croissant</option>
-              <option value="qty-asc">Quantité croissante</option>
+              <option value="name-asc">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+              <option value="qty-asc">Quantity (Low to High)</option>
+              <option value="qty-desc">Quantity (High to Low)</option>
             </select>
           </div>
         </div>
       </section>
 
-      <section
+      <!-- PLANT CARDS: rendered by JS -->
+      <div
         id="plants-cards"
-        class="grid grid-cols-2 md:grid-cols-4 gap-4 px-4 md:px-20 pb-10"
-      ></section>
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 p-12 md:px-21 md:py-25"
+      ></div>
 
+      <!-- FORM MODAL (ADD / EDIT) -->
       <section
         id="plantForm"
         class="hidden fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-5"
@@ -279,7 +321,7 @@
             id="plant-form-title"
             class="font-titleFont text-2xl md:text-3xl text-PrincipalCoulor text-center mb-5 italic"
           >
-            Ajouter une plante
+            Add a plant
           </p>
 
           <form
@@ -287,12 +329,12 @@
             class="font-bodyFont text-xs font-thin text-PrincipalCoulor"
           >
             <div class="mb-4">
-              <label for="plant-name" class="block mb-2">Nom *</label>
+              <label for="plant-name" class="block mb-2">Name *</label>
               <input
                 type="text"
                 id="plant-name"
                 name="nom"
-                placeholder="Nom de la plante"
+                placeholder="Plant name"
                 minlength="2"
                 required
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
@@ -302,70 +344,74 @@
 
             <div class="mb-4">
               <label for="plant-scientific-name" class="block mb-2">
-                Nom scientifique
+                Scientific name
               </label>
               <input
                 type="text"
                 id="plant-scientific-name"
                 name="scientificName"
-                placeholder="Ex : Mentha piperita"
+                placeholder="e.g. Mentha piperita"
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               />
             </div>
 
             <div class="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label for="plant-category" class="block mb-2"
-                  >Catégorie *</label
-                >
+                <label for="plant-category" class="block mb-2">
+                  Category *
+                </label>
                 <select
                   id="plant-category"
                   name="categorie"
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 >
-                  <option value="Aromatique">Aromatique</option>
-                  <option value="planteInterieur">Plante d'intérieur</option>
-                  <option value="arbreFruitier">Arbre fruitier</option>
-                  <option value="Succulente">Succulente</option>
-                  <option value="ornementale">Plante ornementale</option>
+                  <option value="Aromatic">Aromatic</option>
+                  <option value="Indoor Plant">Indoor Plant</option>
+                  <option value="Fruit Tree">Fruit Tree</option>
+                  <option value="Succulent">Succulent</option>
+                  <option value="Ornamental Plant">Ornamental Plant</option>
                 </select>
               </div>
 
               <div>
-                <label for="plant-exposure" class="block mb-2"
-                  >Exposition
+                <label for="plant-exposure" class="block mb-2">
+                  Sun exposure
                 </label>
                 <select
                   id="plant-exposure"
                   name="exposition"
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 >
-                  <option value="Plein soleil">Plein soleil</option>
-                  <option value="Mi-ombre">Mi-ombre</option>
-                  <option value="Ombre">Ombre</option>
+                  <option value="Full Sun">Full Sun</option>
+                  <option value="Partial Shade">Partial Shade</option>
+                  <option value="Shade">Shade</option>
+                  <option value="Indirect Light">Indirect Light</option>
                 </select>
               </div>
             </div>
 
             <div class="mb-4">
-              <label for="plant-watering" class="block mb-2">Arrosage </label>
+              <label for="plant-watering" class="block mb-2">
+                Watering
+              </label>
               <select
                 id="plant-watering"
                 name="watering"
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               >
-                <option value="Fréquent">Fréquent</option>
-                <option value="Modéré">Modéré</option>
+                <option value="Frequent">Frequent</option>
+                <option value="Moderate">Moderate</option>
                 <option value="Rare">Rare</option>
+                <option value="Low">Low</option>
               </select>
             </div>
 
             <div class="grid grid-cols-2 gap-3 mb-4">
               <div>
-                <label for="plant-quantity" class="block mb-2"
-                  >Quantité *</label
-                >
+                <label for="plant-quantity" class="block mb-2">
+                  Quantity *
+                </label>
                 <input
                   type="number"
                   id="plant-quantity"
@@ -379,7 +425,7 @@
 
               <div>
                 <label for="plant-price" class="block mb-2">
-                  Prix unitaire (DH) *
+                  Unit price (DH) *
                 </label>
                 <input
                   type="number"
@@ -395,7 +441,7 @@
 
             <div class="mb-5">
               <label for="plant-image" class="block mb-2">
-                URL de l'image
+                Image URL
               </label>
               <input
                 type="url"
@@ -406,38 +452,79 @@
               />
             </div>
 
-            <div class="flex justify-center">
+            <div class="flex justify-center gap-3">
+              <button
+                type="button"
+                id="cancel-plant-form"
+                class="bg-surfaceCoulor border-[2px] border-[#857B72] rounded-full px-7 py-3 text-base text-PrincipalCoulor italic transition-all duration-300 ease-in-out hover:bg-[#F2DFF2] hover:border-[#BFA5BF]"
+              >
+                Cancel
+              </button>
+
               <button
                 type="submit"
                 id="save-plant-btn"
-                class="bg-pink rounded-full px-7 py-3 text-base text-PrincipalCoulor italic"
+                class="bg-pink border-2 border-transparent rounded-full px-7 py-3 text-base text-PrincipalCoulor italic transition-all duration-300 ease-in-out hover:bg-[#F2DFF2] hover:border-[#BFA5BF]"
               >
-                Enregistrer
+                Save
               </button>
             </div>
           </form>
         </div>
       </section>
+
       <section
         id="delete-confirmation"
         class="hidden fixed inset-0 bg-black/40 flex justify-center items-center z-50 p-5"
       ></section>
     </main>
 
+    <!-- FOOTER -->
     <footer
-      class="bg-background flex flex-col md:flex-row justify-between items-center gap-3 px-4 py-5 md:px-8 md:py-6 lg:px-20 lg:py-7 border-t border-borderCoulor"
+      id="footer"
+      class="bg-background border-t border-borderCoulor px-5 py-8 md:px-10 lg:px-20"
     >
-      <p class="font-titleFont text-PrincipalCoulor text-xl md:text-2xl">
-        FloraDesk
-      </p>
+      <div
+        class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6"
+      >
+        <!-- Logo -->
+        <div class="flex flex-col items-center md:items-start gap-2">
+          <img
+            src="./src/image/floraDeask.png"
+            alt="FloraDesk"
+            class="h-14 md:h-16"
+          />
 
-      <p class="font-bodyFont text-secondCoulor text-xs md:text-sm text-center">
-        Gérez votre pépinière simplement, plante après plante.
-      </p>
+          <p
+            class="font-bodyFont text-secondCoulor text-sm text-center md:text-left"
+          >
+            Manage your nursery with ease, one plant at a time.
+          </p>
+        </div>
 
-      <p class="font-bodyFont text-secondCoulor text-xs md:text-sm">
-        © 2026 FloraDesk
-      </p>
+        <!-- Contact -->
+        <div class="flex flex-col items-center gap-2">
+          <h3 class="font-titleFont text-xl text-PrincipalCoulor">Contact</h3>
+
+          <a
+            href="mailto:contact@floradesk.com"
+            class="font-bodyFont text-sm text-secondCoulor transition-colors duration-300 hover:text-PrincipalCoulor hover:underline"
+          >
+            contact@floradesk.com
+          </a>
+
+          <p class="font-bodyFont text-sm text-secondCoulor">
+            We're here to help.
+          </p>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="max-w-6xl mx-auto border-t border-borderCoulor mt-6 pt-5">
+        <p class="font-bodyFont text-secondCoulor text-xs text-center">
+          © 2026 FloraDesk · All rights reserved
+        </p>
+      </div>
     </footer>
 
     <script type="module" src="./src/js/main.js"></script>

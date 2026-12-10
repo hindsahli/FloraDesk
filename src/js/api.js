@@ -46,4 +46,3 @@ export async function weatherData(city) {
   };
   return weatherInformation;
 }
-

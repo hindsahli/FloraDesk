@@ -18,3 +18,6 @@
   --font-titleFont: "Cormorant Garamond", serif;
   --font-bodyFont: "Jost", sans-serif;
 }
+html {
+  scroll-behavior: smooth;
+}

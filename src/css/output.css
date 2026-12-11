@@ -47,8 +47,8 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --color-background: #F5EAF5;
-    --color-surfaceCoulor: #f8f3fa;
+    --color-background: #f5edf7;
+    --color-surfaceCoulor: #fcf8fc;
     --color-PrincipalCoulor: #3b3228;
     --color-secondCoulor: #6b5e50;
     --color-borderCoulor: #d8cde8;
@@ -442,6 +442,9 @@
   }
   .bg-\[\#E3EBD9\] {
     background-color: #E3EBD9;
+  }
+  .bg-\[\#E8EDE1\] {
+    background-color: #E8EDE1;
   }
   .bg-\[\#F6D5D0\] {
     background-color: #F6D5D0;

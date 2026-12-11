@@ -188,52 +188,90 @@
         aria-label="Key performance indicators"
         class="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 px-4 md:px-6 pb-10 md:pb-14"
       >
+        <!-- References -->
         <div
-          class="bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
+          class="relative overflow-hidden bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p class="font-bodyFont text-sm text-secondCoulor">References</p>
-          <p
-            id="references"
-            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
-          ></p>
-          <p
-            id="references-loading"
-            class="font-bodyFont text-sm text-secondCoulor mt-2"
-          >
-            Counting references...
-          </p>
+          <img
+            src="https://i.pinimg.com/1200x/f5/d1/a5/f5d1a5d042dfe9f59c7b5059d40fb83d.jpg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+
+          <div class="relative z-10">
+            <p class="font-bodyFont text-sm text-secondCoulor">References</p>
+
+            <p
+              id="references"
+              class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
+            ></p>
+
+            <p
+              id="references-loading"
+              class="font-bodyFont text-sm text-secondCoulor mt-2"
+            >
+              Counting references...
+            </p>
+          </div>
         </div>
 
+        <!-- Units -->
         <div
-          class="bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
+          class="relative overflow-hidden bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p class="font-bodyFont text-sm text-secondCoulor">Units</p>
-          <p
-            id="unites"
-            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
-          ></p>
-          <p
-            id="unites-loading"
-            class="font-bodyFont text-sm text-secondCoulor mt-2"
-          >
-            Calculating total quantity...
-          </p>
+          <img
+            src="https://i.pinimg.com/736x/39/77/01/3977018eefcdf3f88d3ac8f7d5af5e60.jpg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+
+          <div class="relative z-10">
+            <p class="font-bodyFont text-sm text-secondCoulor">Units</p>
+
+            <p
+              id="unites"
+              class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
+            ></p>
+
+            <p
+              id="unites-loading"
+              class="font-bodyFont text-sm text-secondCoulor mt-2"
+            >
+              Calculating total quantity...
+            </p>
+          </div>
         </div>
 
+        <!-- Inventory value -->
         <div
-          class="col-span-2 md:col-span-1 bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
+          class="col-span-2 md:col-span-1 relative overflow-hidden bg-surfaceCoulor rounded-[20px] border border-borderCoulor p-5 text-center"
         >
-          <p class="font-bodyFont text-sm text-secondCoulor">Inventory value</p>
-          <p
-            id="inventaire"
-            class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
-          ></p>
-          <p
-            id="inventaire-loading"
-            class="font-bodyFont text-sm text-secondCoulor mt-2"
-          >
-            Calculating stock value...
-          </p>
+          <img
+            src="	https://i.pinimg.com/736x/76/d4/b5/76d4b5b35d658d1fdfb2125281fbca62.jpg"
+            alt=""
+            aria-hidden="true"
+            class="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+
+          <div class="relative z-10">
+            <p class="font-bodyFont text-sm text-secondCoulor">
+              Inventory value
+            </p>
+
+            <p
+              id="inventaire"
+              class="font-titleFont text-3xl md:text-4xl text-PrincipalCoulor mt-2"
+            ></p>
+
+            <p
+              id="inventaire-loading"
+              class="font-bodyFont text-sm text-secondCoulor mt-2"
+            >
+              Calculating stock value...
+            </p>
+          </div>
         </div>
       </section>
 
@@ -256,6 +294,7 @@
             <label for="search" class="block mb-2 text-secondCoulor">
               Search
             </label>
+
             <input
               type="search"
               id="search"
@@ -268,6 +307,7 @@
             <label for="categorieFilter" class="block mb-2 text-secondCoulor">
               Category
             </label>
+
             <select
               id="categorieFilter"
               class="w-full min-h-11 border border-borderCoulor rounded-full px-5 py-3 bg-white"
@@ -285,6 +325,7 @@
             <label for="sort" class="block mb-2 text-secondCoulor">
               Sort by
             </label>
+
             <select
               id="sort"
               class="w-full min-h-11 border border-borderCoulor rounded-full px-5 py-3 bg-white"
@@ -328,6 +369,7 @@
           >
             <div class="mb-4">
               <label for="plant-name" class="block mb-2">Name *</label>
+
               <input
                 type="text"
                 id="plant-name"
@@ -337,6 +379,7 @@
                 required
                 class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
               />
+
               <p id="name-error" class="text-red-500 text-xs mt-1"></p>
             </div>
 
@@ -344,6 +387,7 @@
               <label for="plant-scientific-name" class="block mb-2">
                 Scientific name
               </label>
+
               <input
                 type="text"
                 id="plant-scientific-name"
@@ -358,6 +402,7 @@
                 <label for="plant-category" class="block mb-2">
                   Category *
                 </label>
+
                 <select
                   id="plant-category"
                   name="categorie"
@@ -376,6 +421,7 @@
                 <label for="plant-exposure" class="block mb-2">
                   Sun exposure
                 </label>
+
                 <select
                   id="plant-exposure"
                   name="exposition"
@@ -391,6 +437,7 @@
 
             <div class="mb-4">
               <label for="plant-watering" class="block mb-2"> Watering </label>
+
               <select
                 id="plant-watering"
                 name="watering"
@@ -408,6 +455,7 @@
                 <label for="plant-quantity" class="block mb-2">
                   Quantity *
                 </label>
+
                 <input
                   type="number"
                   id="plant-quantity"
@@ -416,6 +464,7 @@
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 />
+
                 <p id="quantity-error" class="text-red-500 text-xs mt-1"></p>
               </div>
 
@@ -423,6 +472,7 @@
                 <label for="plant-price" class="block mb-2">
                   Unit price (DH) *
                 </label>
+
                 <input
                   type="number"
                   id="plant-price"
@@ -431,12 +481,14 @@
                   required
                   class="w-full border border-borderCoulor rounded-xl p-3 bg-white"
                 />
+
                 <p id="price-error" class="text-red-500 text-xs mt-1"></p>
               </div>
             </div>
 
             <div class="mb-5">
               <label for="plant-image" class="block mb-2"> Image URL </label>
+
               <input
                 type="url"
                 id="plant-image"
